@@ -1,0 +1,185 @@
+* { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+  cursor: default;
+}
+
+/* ---------- 启动选择面板 ---------- */
+#picker {
+  position: absolute;
+  inset: 0;
+  z-index: 40;                         /* 盖住遮挡层和工具条 */
+  display: flex;
+  flex-direction: column;
+  background: #2b2b30;
+  border-radius: 16px;
+  padding: 18px 16px 14px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+}
+#pickerTitle {
+  color: #fbd85d;                      /* 马卡龙黄标题 */
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+#pickerSub {
+  color: #9a9aa2;
+  font-size: 11px;
+  text-align: center;
+  margin: 6px 0 12px;
+}
+#appList {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 2px;
+}
+.app-btn {
+  border: none;
+  text-align: left;
+  background: rgba(255,255,255,0.07);
+  color: #f0f0f0;
+  font-size: 13px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.app-btn:hover {
+  background: #fbd85d;                 /* 悬停变马卡龙黄 */
+  color: #5d4a00;
+  font-weight: 600;
+}
+.app-empty { color: #9a9aa2; font-size: 12px; text-align: center; padding: 16px 0; }
+#pickerFooter {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.pick-other {
+  flex: 1;
+  border: 1.5px dashed rgba(251,216,93,0.55);
+  background: transparent;
+  color: #fbd85d;
+  font-size: 12px;
+  padding: 8px 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.pick-other:hover { background: rgba(251,216,93,0.15); }
+.pick-other.quit {
+  flex: 0 0 64px;
+  border-color: rgba(255,255,255,0.25);
+  color: #aaa;
+}
+.pick-other.quit:hover { background: rgba(255,255,255,0.08); }
+
+/* 全黑遮挡层铺满整个窗口 */
+#black {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  border-radius: 8px;       /* 圆角让边缘不那么生硬 */
+}
+
+/* ---------- 顶部工具条 ---------- */
+#toolbar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;           /* 控件靠右上角 */
+  gap: 8px;
+  padding: 0 8px;
+  background: rgba(20, 20, 22, 0.82);
+  border-radius: 8px 8px 0 0;
+  color: #eee;
+  font-size: 12px;
+  opacity: 0;                          /* 平时隐藏 */
+  transition: opacity 0.15s ease;
+  z-index: 30;                         /* 必须高于缩放手柄，保证按钮可点 */
+  -webkit-app-region: drag;            /* 整条顶部都能拖动（含左上角/右上角空白处） */
+}
+body:hover #toolbar { opacity: 1; }    /* 鼠标移上来才出现 */
+
+/* 控件本身不可拖动，避免拖动时误触 */
+.btn, .slider, .ctrl { -webkit-app-region: no-drag; }
+
+.btn {
+  background: rgba(255,255,255,0.12);
+  border: none;
+  color: #f2f2f2;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover { background: rgba(255,255,255,0.22); }
+/* 卡通圆形关闭键 */
+.btn.close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  background: #fbd85d;                 /* 马卡龙黄 */
+  color: #8a6a00;                      /* 暖棕 ✕，看得清又可爱 */
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+.btn.close:hover { background: #f2c94c; }
+
+.ctrl { display: flex; align-items: center; gap: 5px; }
+.lbl { color: #aaa; white-space: nowrap; }
+
+/* 卡通糖果色滑条 */
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 110px;
+  height: 7px;
+  border-radius: 999px;
+  background: #fff1b8;                 /* 淡黄轨道 */
+  cursor: pointer;
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fbd85d;                 /* 马卡龙黄滑块 */
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+}
+.slider::-webkit-slider-thumb:hover { background: #f2c94c; }
+
+/* ---------- 右下角缩放手柄 ---------- */
+#resizeHandle {
+  position: absolute;
+  right: 0; bottom: 0;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  z-index: 20;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  background:
+    linear-gradient(135deg, transparent 50%, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0.7) 60%, transparent 60%,
+    transparent 70%, rgba(255,255,255,0.7) 70%, rgba(255,255,255,0.7) 80%, transparent 80%);
+  border-radius: 0 0 8px 0;
+}
+body:hover #resizeHandle { opacity: 0.9; }

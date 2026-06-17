@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>遮字幕</title>
+</head>
+<body>
+  <!-- 启动时的选择面板：浮在哪个应用上面 -->
+  <div id="picker">
+    <div id="pickerTitle">浮在哪个应用上面？</div>
+    <div id="pickerSub">切走它会自动隐藏，关掉它会一起退出</div>
+    <div id="appList"><!-- 应用按钮由脚本生成 --></div>
+    <div id="pickerFooter">
+      <button id="noBindBtn" class="pick-other">不绑定 · 一直显示</button>
+      <button id="pickerQuitBtn" class="pick-other quit">退出</button>
+    </div>
+  </div>
+
+  <!-- 全黑遮挡层 -->
+  <div id="black"></div>
+
+  <!-- 顶部工具条：整条都可拖动（左上角/右上角都行），控件靠右上角 -->
+  <div id="toolbar">
+    <span class="ctrl">
+      <input id="opacity" class="slider" type="range" min="20" max="100" value="85" />
+    </span>
+
+    <button id="closeBtn" class="btn close" title="关闭">✕</button>
+  </div>
+
+  <!-- 右下角缩放手柄 -->
+  <div id="resizeHandle" title="拖动改变大小"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "subtitle-mask",
+  "version": "1.0.0",
+  "description": "遮字幕小工具 — 看剧时挡住中文字幕，支持半透明马赛克/全黑、透明度与大小调节",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "license": "MIT",
+  "dependencies": {
+    "electron": "^42.3.3"
+  }
+}

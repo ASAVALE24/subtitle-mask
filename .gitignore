@@ -1,0 +1,17 @@
+# 依赖与运行环境（体积大，用 npm install 还原）
+node_modules/
+
+# 打包产物
+dist/
+dist-win/
+*.zip
+
+# 安卓构建产物与签名密钥（密钥绝不能公开！）
+android/build/
+android/release.keystore
+android/*.apk
+android/*.apk.idsig
+
+# 系统垃圾
+.DS_Store
+*.log
