@@ -43,7 +43,7 @@ A tiny always-on-top bar that covers the Chinese subtitles while you watch, so y
 
 ## 给普通用户：怎么用
 
-各平台的图文使用说明见 [`使用说明.md`](使用说明.md)。简版：
+各平台的使用说明见 [`使用说明.txt`](使用说明.txt)。简版：
 
 - **macOS**：双击 `.app` → 选择要绑定的软件（或选「不绑定」）→ 把黑条拖到字幕处。
 - **Windows**：解压后双击 `遮字幕.exe` → 拖黑条到字幕处。首次打开点「更多信息 → 仍要运行」。
@@ -71,7 +71,10 @@ npm start
 | `main.js` | 主进程：窗口、置顶、绑定逻辑、快捷键 |
 | `preload.js` | 安全地把接口暴露给界面 |
 | `index.html` / `renderer.js` / `styles.css` | 遮挡条与选择面板的界面 |
+| `winhelper.swift` | 窗口探测器：查「绑定的应用是否在最前面、是否有可见窗口」（需编译） |
 | `icon.png` | 图标源图 |
+
+macOS 需先把探测器编译出来：`swiftc winhelper.swift -o winhelper`（没编译也能跑，只是会退回只看「最前面应用」、没有最小化检测）。
 
 ### 打包成可分发的应用
 
@@ -104,13 +107,13 @@ cd android
 
 ## 工作原理：macOS 的「绑定应用」
 
-macOS 版用系统自带的 `lsappinfo` 查询「当前最前面的应用」，每 0.7 秒看一眼：
+每 0.3 秒用 `winhelper`（基于 `NSWorkspace` + `CGWindowList`，无需录屏/辅助功能权限）看一眼绑定的应用：
 
-- 最前面是你绑定的应用（或它的子窗口，如播放器）→ 显示遮挡条
-- 切到别的应用 → 隐藏
-- 绑定的应用已退出 → 整个工具退出
+- 它在最前面、且有「真正显示在屏幕上的窗口」→ 显示遮挡条
+- 切走 / **最小化**（没有可见窗口了）→ 立即隐藏
+- 已退出 → 整个工具退出
 
-显示用 `showInactive()`，不抢走视频窗口的焦点；并用窗口自身的焦点事件做例外，避免你调滑条时误隐藏。Windows 上对应的接口不同，故暂未实现该功能。
+**浮在全屏视频之上**是关键点：选定应用后，工具会切换为「配件型 App」（`app.dock.hide()`）并**重建遮挡条窗口** —— 只有「生来就是配件型」的窗口，配合 `setAlwaysOnTop('screen-saver')` + `setVisibleOnAllWorkspaces({ visibleOnFullScreen: true })`，才能出现在别的应用的「全屏专属桌面」上。显示用 `showInactive()` 不抢焦点。Windows 上无对应接口，故为纯遮挡条、不带绑定。
 
 ## 已知限制
 

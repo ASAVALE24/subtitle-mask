@@ -3,7 +3,8 @@ const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('api', {
   platform: process.platform,
   listApps: () => ipcRenderer.invoke('list-apps'),
-  bindApp: (bundleId) => ipcRenderer.send('bind-app', bundleId),
+  onShowPicker: (cb) => ipcRenderer.on('show-picker', () => cb()),
+  bindApp: (bundleId, appName) => ipcRenderer.send('bind-app', bundleId, appName),
   getConfig: () => ipcRenderer.invoke('get-config'),
   saveConfig: (partial) => ipcRenderer.send('config-changed', partial),
   getBounds: () => ipcRenderer.invoke('get-bounds'),

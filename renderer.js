@@ -16,20 +16,25 @@ let cfg = { opacity: 0.85 };
   opacityEl.value = Math.round(cfg.opacity * 100);
   blackEl.style.opacity = cfg.opacity;
 
-  // 非 Mac（如 Windows）没有「绑定应用」功能：跳过面板，直接当遮挡条用
-  if (window.api.platform !== 'darwin') {
+  // #bar = 重建出来的遮挡条窗口；或非 Mac：都跳过面板，直接当遮挡条用
+  if (location.hash === '#bar' || window.api.platform !== 'darwin') {
     pickerEl.style.display = 'none';
     return;
   }
 
-  // 填充应用列表
+  await populatePicker();
+})();
+
+// 填充并显示选择面板（首次和「重新选择」都用）
+async function populatePicker() {
+  appListEl.innerHTML = '';
   const apps = await window.api.listApps();
   for (const a of apps) {
     const btn = document.createElement('button');
     btn.className = 'app-btn';
     btn.textContent = a.name;
     btn.title = a.bundleId;
-    btn.addEventListener('click', () => choose(a.bundleId));
+    btn.addEventListener('click', () => choose(a.bundleId, a.name));
     appListEl.appendChild(btn);
   }
   if (apps.length === 0) {
@@ -38,12 +43,16 @@ let cfg = { opacity: 0.85 };
     empty.textContent = '没拿到应用列表，可以选「不绑定」直接用';
     appListEl.appendChild(empty);
   }
-})();
+  pickerEl.style.display = 'flex';
+}
 
-function choose(bundleId) {
-  window.api.bindApp(bundleId);   // null = 不绑定
+function choose(bundleId, appName) {
+  window.api.bindApp(bundleId, appName);   // null = 不绑定
   pickerEl.style.display = 'none';
 }
+
+// 从菜单栏「重新选择」回到面板
+window.api.onShowPicker(() => { populatePicker(); });
 
 noBindBtn.addEventListener('click', () => choose(null));
 pickerQuitBtn.addEventListener('click', () => window.api.quit());

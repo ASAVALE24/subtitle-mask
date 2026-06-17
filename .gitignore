@@ -15,3 +15,6 @@ android/*.apk.idsig
 # 系统垃圾
 .DS_Store
 *.log
+
+# 编译产物（用 winhelper.swift 重新编译）
+winhelper
