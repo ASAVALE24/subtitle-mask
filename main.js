@@ -9,6 +9,15 @@ const { exec, execFile } = require('child_process');
 const helperPath = path.join(__dirname, 'winhelper');
 const hasHelper = fs.existsSync(helperPath);
 
+// 部分 Windows 机器 GPU/沙箱不兼容，双击打不开（"GPU process isn't usable"）。
+// 朋友实测：加 --no-sandbox --disable-gpu 就能跑。把这两个开关直接内置，
+// 这样双击就能开、不用每次手动敲命令。遮挡条很简单，关掉这些不影响效果。Mac 不动。
+if (process.platform !== 'darwin') {
+  app.commandLine.appendSwitch('no-sandbox');
+  app.commandLine.appendSwitch('disable-gpu');
+  app.disableHardwareAcceleration();
+}
+
 // 说明：每次双击桌面图标 = 先杀掉旧实例再开新的（在启动脚本里做），
 // 所以这里不需要单实例锁，也不需要菜单栏图标——找不到条就回桌面重点一下即可。
 
