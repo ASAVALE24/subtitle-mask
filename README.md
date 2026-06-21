@@ -12,6 +12,20 @@ A tiny always-on-top bar that covers the Chinese subtitles while you watch, so y
 
 ---
 
+## ⬇️ 下载使用（普通用户看这里）
+
+到 **[Releases 下载页](https://github.com/ASAVALE24/subtitle-mask/releases/latest)** 下载对应自己设备的文件即可，不用碰下面的代码：
+
+| 设备 | 下载文件 |
+|------|----------|
+| 🖥️ Mac（Apple 芯片 M1/M2/M3/M4） | `ZheZiMu-Mac.zip` |
+| 🪟 Windows（64 位 Win10 / Win11） | `ZheZiMu-Windows.zip` |
+| 🤖 安卓手机 / 平板（含华为鸿蒙） | `ZheZiMu-Android.zip` |
+
+每个压缩包里都带《使用说明.txt》。首次打开会被系统拦一下（个人作者、无付费签名），按说明放行即可，只需一次。
+
+---
+
 ## 这是什么
 
 看美剧 / 外语剧时，想强迫自己只看外语字幕、不去瞟下面的中文翻译。这个工具就是一条**可以浮在任何窗口（包括全屏视频）上面的黑色遮挡条**：拖到中文字幕的位置、调好大小和深浅，中文就被挡住了。
