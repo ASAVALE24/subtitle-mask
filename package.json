@@ -6,7 +6,7 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build:mac": "npm run build:mac:unsigned",
+    "build:mac": "CSC_IDENTITY_AUTO_DISCOVERY=false npm run build:mac:unsigned",
     "build:mac:unsigned": "electron-builder --mac zip dmg --arm64 --publish never",
     "build:mac:signed": "CSC_IDENTITY_AUTO_DISCOVERY=true electron-builder --mac zip dmg --arm64 --publish never"
   },
