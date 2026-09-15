@@ -2,12 +2,52 @@
   "name": "subtitle-mask",
   "version": "1.0.0",
   "description": "遮字幕小工具 — 看剧时挡住中文字幕，支持半透明马赛克/全黑、透明度与大小调节",
+  "author": "asa",
   "main": "main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "build:mac": "npm run build:mac:unsigned",
+    "build:mac:unsigned": "electron-builder --mac zip dmg --arm64 --publish never",
+    "build:mac:signed": "CSC_IDENTITY_AUTO_DISCOVERY=true electron-builder --mac zip dmg --arm64 --publish never"
   },
   "license": "MIT",
-  "dependencies": {
-    "electron": "^42.3.3"
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^42.3.3",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.asa.zhezimu",
+    "productName": "遮字幕",
+    "copyright": "Copyright © 2026 asa",
+    "asar": true,
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "index.html",
+      "styles.css",
+      "package.json",
+      "icon.png",
+      "winhelper"
+    ],
+    "extraResources": ["使用说明.txt"],
+    "mac": {
+      "target": ["dmg", "zip"],
+      "category": "public.app-category.education",
+      "icon": "build/icon.icns",
+      "minimumSystemVersion": "12.0",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false
+    },
+    "dmg": {
+      "title": "遮字幕",
+      "icon": "build/icon.icns",
+      "contents": [
+        { "x": 180, "y": 180 },
+        { "x": 420, "y": 180, "type": "link", "path": "/Applications" }
+      ]
+    },
+    "artifactName": "ZheZiMu-${version}-${arch}.${ext}"
   }
 }

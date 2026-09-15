@@ -5,6 +5,7 @@ node_modules/
 dist/
 dist-win/
 *.zip
+build/icon.iconset/
 
 # 安卓构建产物与签名密钥（密钥绝不能公开！）
 android/build/

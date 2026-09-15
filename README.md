@@ -92,7 +92,11 @@ macOS 需先把探测器编译出来：`swiftc winhelper.swift -o winhelper`（�
 
 ### 打包成可分发的应用
 
-仓库未提供现成的打包脚本（构建产物较大、已被 `.gitignore`）。手动思路：
+现在可以直接运行 `./build-mac.sh` 构建 Apple 芯片版 DMG/ZIP。签名和公证流程见 [`RELEASE.md`](RELEASE.md)。
+
+macOS 直接分发需要 Developer ID Application 签名和 Apple 公证；仅有 Apple Development 证书只能用于开发测试。
+
+旧版手动打包思路：
 
 - **macOS**：复制 `node_modules/electron/dist/Electron.app`，把上面几个源文件放进 `Contents/Resources/app/`，改 `Info.plist` 的名字 / 图标 / Bundle ID，再 `codesign --force --deep --sign - 你的.app`（Apple 芯片必须重新签名），最后用 `ditto -c -k --keepParent` 打包。
 - **Windows**：解压官方 `electron-vX-win32-x64.zip`，把源文件放进 `resources/app/`，可用 [`resedit`](https://www.npmjs.com/package/resedit) 给 `electron.exe` 换图标、改名。
